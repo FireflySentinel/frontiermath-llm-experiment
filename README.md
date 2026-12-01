@@ -2,6 +2,7 @@
 
 #### Current project status ####
 - **Class group 3-rank 9** (2026-12-01): an imaginary quadratic field whose class group has 3-rank at least **9**, with an unconditional certificate (no GRH). The record listed for ℓ = 3 on Epoch AI's FrontierMath Open Problems page [Large ℓ-Rank in Class Groups of Imaginary Quadratic Fields](https://epoch.ai/frontiermath/open-problems/class-group-rank) is 8.
+- **Real quadratic fields with 3-rank 8** (2026-12-01): three real quadratic fields whose class groups have 3-rank 8. The previous record for real quadratic fields was 7 (Elkies). For the first one, 3-rank ≥ 8 follows unconditionally from the certificate below by Scholz's reflection theorem.
 
 ## This project ##
 We are using LLM agents on the open problems of [Epoch AI's FrontierMath Open Problems](https://epoch.ai/frontiermath/open-problems) list. Every result here comes with a certificate that anyone can check with standard software.
@@ -41,6 +42,23 @@ Expected output:
 ...
 isfundamental(-D) = 1
 line 1: l=3 r=9 PASS, subgroup size 19683 = 3^9
+```
+
+## Real quadratic fields with 3-rank 8 ##
+| Discriminant | Mordell curves (Samuel Li, ICARM) | Class group |
+|---|---|---|
+| 1134897435860298177823566509437976898876 = 3·D | #5641 / #5643 (rank ≥ 18) | Z/12 × (Z/6)² × (Z/3)⁵ |
+| 1526570759855988856806058560360692893 | #5352 / #5354 (rank ≥ 17) | (Z/3)⁸ |
+| 91132661084031010409193359029022901 | #5353 / #5355 (rank ≥ 17) | (Z/6)² × (Z/3)⁶ |
+
+The previous record for the 3-rank of a real quadratic field was 7 (N. D. Elkies, NMBRTHRY 2016; ANTS-XVI 2024; Res. Number Theory 11 (2025), Paper 70).
+
+- The first field is the Scholz mirror of K = Q(√−D) above. Scholz's reflection theorem (1932) gives s ≤ r ≤ s + 1 for the 3-ranks s of Q(√d) and r of Q(√−3d), so r ≥ 9 from the certificate gives s ≥ 8 unconditionally.
+- The class groups in the table were computed with PARI's `quadclassunit`, whose default parameters make the result provably correct under GRH (Grenié–Molteni bound); with GRH now proved (L. Alpöge, 2026), the 3-rank of each field is exactly 8.
+
+```
+cd real-quadratic-3-rank
+gp -q class_groups.gp
 ```
 
 ## Credits ##
